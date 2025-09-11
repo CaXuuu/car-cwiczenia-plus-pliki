@@ -40,6 +40,7 @@ public class ElectionResults {
                         candidateVotes.put(candidate, candidateVotes.get(candidate) + votes);
                     }
                 }
+
             } catch (IOException e) {
                 System.err.println("Błąd odczytu pliku: " + e.getMessage());
             }
