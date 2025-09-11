@@ -40,9 +40,12 @@ String filename2 = ("C:\\Users\\macie\\IdeaProjects\\untitled9\\src\\samochody.t
         System.out.println("----");
         System.out.println("----");
 List<Car>cars2 = CarFileUtils.loadCarsFile(filename2);
-cars2.sort(Comparator.comparingInt(Car::getRokProdukcji).reversed());
-for(Car car : cars2){
-    System.out.println(car);
-}
+cars2.stream()
+        .sorted(Comparator.comparingInt(Car::getRokProdukcji).reversed())
+        .sorted(Comparator.comparing(Car::getMarka).reversed())
+        .forEach(System.out::println);
+
+cars2.add(new Car("Toyota","Corolla"));
+cars.stream().forEach(car -> System.out.println(car));
     }
 }
